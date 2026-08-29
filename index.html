@@ -149,7 +149,8 @@ function rowToReport(row) {
 }
 async function getReport(token, personId, dateKey) {
   const rows = await fetchAllRows(token, false);
-  const row = rows.find(r => r.personId === personId && r.dateKey === dateKey);
+  const matches = rows.filter(r => r.personId === personId && r.dateKey === dateKey);
+  const row = matches.length ? matches[matches.length - 1] : null;
   return row ? rowToReport(row) : null;
 }
 async function submitReport(token, personId, dateKey, actual, target) {
