@@ -33,7 +33,7 @@ const { useState, useEffect, useMemo } = React;
 /* =========================================================
    ⚠️ تنظیمات — لینک Apps Script رو اینجا جایگزین کنید
 ========================================================= */
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEmiAtJj7s41hhabQXId8azLDYiXzHh0rcn0qF3dl_cmt-tfIKJXxFGiJUN9DVTnxb/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzgMxjFQ7vEgJo3OGW5JjX_nEyyHsYJcuiTZ_1ybeeAcHcQKVcH2P39tPMHVrrOpUd/exec";
 
 /* ---------------------------------------------------------
    Brand tokens
@@ -127,6 +127,7 @@ async function apiPost(action, payload) {
 
 let ALL_ROWS_CACHE = null;
 let ALL_ROWS_CACHE_TIME = 0;
+function clearRowsCache() { ALL_ROWS_CACHE = null; ALL_ROWS_CACHE_TIME = 0; }
 
 async function fetchAllRows(token, force) {
   const fresh = !force && ALL_ROWS_CACHE && (Date.now() - ALL_ROWS_CACHE_TIME < 15000);
@@ -771,7 +772,7 @@ function SetupNotice() {
       <div style={{ textAlign:"center", marginBottom:20 }}><img src={LOGO_SRC} alt="آرنو بیمه" style={{ height:44, margin:"0 auto 14px" }} /></div>
       <div style={{ background:C.yellowLight, border:`1px solid ${C.yellow}`, borderRadius:16, padding:18, fontSize:13.5, lineHeight:2, color:C.text }}>
         <b>⚠️ اپ هنوز راه‌اندازی نشده</b>
-        <p>لینک Apps Script داخل فایل <code>index.html</code> جایگزین نشده. طبق «راهنمای راه‌اندازی» لینک Web App خودتون رو جای <code>https://script.google.com/macros/s/AKfycbwEmiAtJj7s41hhabQXId8azLDYiXzHh0rcn0qF3dl_cmt-tfIKJXxFGiJUN9DVTnxb/exec</code> بذارید و دوباره آپلود کنید.</p>
+        <p>لینک Apps Script داخل فایل <code>index.html</code> جایگزین نشده. طبق «راهنمای راه‌اندازی» لینک Web App خودتون رو جای <code>https://script.google.com/macros/s/AKfycbxzgMxjFQ7vEgJo3OGW5JjX_nEyyHsYJcuiTZ_1ybeeAcHcQKVcH2P39tPMHVrrOpUd/exec</code> بذارید و دوباره آپلود کنید.</p>
       </div>
     </div>
   );
@@ -796,11 +797,12 @@ function App() {
   }, []);
 
   const onLoggedIn = (token) => {
+    clearRowsCache();
     setSession(pendingPersonId, token);
     setSessionState({ personId: pendingPersonId, token });
     setPendingPersonId(null);
   };
-  const logout = () => { clearSession(); setSessionState(null); setActiveTab(null); };
+  const logout = () => { clearRowsCache(); clearSession(); setSessionState(null); setActiveTab(null); };
 
   const currentUser = session ? session.personId : null;
   const token = session ? session.token : null;
